@@ -1,0 +1,588 @@
+/**
+ * Estilos do Painel Administrativo HERZ.
+ * Visual SaaS corporativo alinhado à identidade HERZ.
+ */
+
+/* Quando o admin está ativo, esconder header e footer do site público */
+body.hz-admin-ativo .hz-header,
+body.hz-admin-ativo .hz-footer {
+  display: none !important;
+}
+
+body.hz-admin-ativo .hz-main {
+  padding: 0;
+  max-width: none;
+}
+
+/* Container principal do admin */
+.hz-admin {
+  display: flex;
+  min-height: 100vh;
+  background: var(--hz-bg);
+}
+
+/* ——— Sidebar ——— */
+.hz-admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #0b1c3f 0%, #081936 100%);
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.hz-admin-sidebar-logo {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hz-admin-sidebar-logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fef9c3, #fbbf24, #c49a3b);
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.hz-admin-sidebar-nav {
+  flex: 1;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+
+.hz-admin-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1.5rem;
+  color: rgba(226, 232, 240, 0.85);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: background var(--hz-transition), color var(--hz-transition);
+}
+
+.hz-admin-sidebar-nav a:hover {
+  background: rgba(30, 95, 191, 0.25);
+  color: #fff;
+}
+
+.hz-admin-sidebar-nav a.ativo {
+  background: rgba(196, 154, 59, 0.2);
+  color: #fef9c3;
+  border-left: 3px solid var(--hz-gold-500);
+  padding-left: calc(1.5rem - 3px);
+}
+
+.hz-admin-sidebar-nav span.icon {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ——— Área principal (topbar + conteúdo) ——— */
+.hz-admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ——— Topbar ——— */
+.hz-admin-topbar {
+  height: 60px;
+  flex-shrink: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--hz-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  gap: 1rem;
+}
+
+.hz-admin-topbar-busca {
+  flex: 1;
+  max-width: 320px;
+}
+
+.hz-admin-topbar-busca input {
+  width: 100%;
+  padding: 0.5rem 1rem 0.5rem 2.25rem;
+  border: 1px solid var(--hz-gray-200);
+  border-radius: var(--hz-radius-pill);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color var(--hz-transition);
+}
+
+.hz-admin-topbar-busca input:focus {
+  border-color: var(--hz-blue-500);
+}
+
+.hz-admin-topbar-direita {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hz-admin-topbar-notificacoes {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--hz-gray-200);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  position: relative;
+}
+
+.hz-admin-topbar-notificacoes .badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hz-gold-500);
+}
+
+.hz-admin-topbar-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--hz-radius-pill);
+  background: var(--hz-blue-100);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--hz-blue-700);
+}
+
+.hz-admin-topbar-usuario-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--hz-blue-500), var(--hz-gold-500));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.hz-admin-topbar-logout {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--hz-gray-200);
+  border-radius: var(--hz-radius-pill);
+  background: #fff;
+  font-size: 0.85rem;
+  color: var(--hz-gray-700);
+  cursor: pointer;
+  transition: background var(--hz-transition), border-color var(--hz-transition);
+}
+
+.hz-admin-topbar-logout:hover {
+  background: var(--hz-gray-200);
+  border-color: var(--hz-gray-500);
+}
+
+/* ——— Conteúdo da página ——— */
+.hz-admin-conteudo {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.hz-admin-titulo-pagina {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--hz-gray-900);
+  margin-bottom: 1.5rem;
+}
+
+/* ——— Cards (KPIs e blocos) ——— */
+.hz-admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hz-admin-card {
+  background: #fff;
+  border-radius: var(--hz-radius-md);
+  padding: 1.25rem;
+  border: 1px solid var(--hz-gray-200);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.hz-admin-card-titulo {
+  font-size: 0.8rem;
+  color: var(--hz-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.hz-admin-card-valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--hz-gray-900);
+}
+
+.hz-admin-card-valor.destaque {
+  color: var(--hz-blue-700);
+}
+
+/* ——— Gráficos simulados (barras CSS) ——— */
+.hz-admin-grafico-container {
+  background: #fff;
+  border-radius: var(--hz-radius-md);
+  padding: 1.25rem;
+  border: 1px solid var(--hz-gray-200);
+  margin-bottom: 1.5rem;
+}
+
+.hz-admin-grafico-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hz-gray-900);
+  margin-bottom: 1rem;
+}
+
+.hz-admin-grafico-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hz-admin-grafico-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hz-admin-grafico-label {
+  width: 120px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--hz-gray-700);
+}
+
+.hz-admin-grafico-barra-wrap {
+  flex: 1;
+  height: 24px;
+  background: var(--hz-gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hz-admin-grafico-barra {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--hz-blue-500), var(--hz-blue-700));
+  transition: width var(--hz-transition);
+}
+
+.hz-admin-grafico-barra.ouro {
+  background: linear-gradient(90deg, #fbbf24, #c49a3b);
+}
+
+.hz-admin-grafico-valor {
+  width: 80px;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hz-gray-700);
+}
+
+/* ——— Tabelas ——— */
+.hz-admin-tabela-wrap {
+  background: #fff;
+  border-radius: var(--hz-radius-md);
+  border: 1px solid var(--hz-gray-200);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.hz-admin-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.hz-admin-tabela th,
+.hz-admin-tabela td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hz-gray-200);
+}
+
+.hz-admin-tabela th {
+  background: var(--hz-blue-50, #f8fafc);
+  font-weight: 600;
+  color: var(--hz-gray-700);
+}
+
+.hz-admin-tabela tr:last-child td {
+  border-bottom: none;
+}
+
+.hz-admin-tabela tr:hover td {
+  background: rgba(227, 239, 255, 0.3);
+}
+
+.hz-admin-status {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.hz-admin-status.ativo,
+.hz-admin-status.entregue,
+.hz-admin-status.faturado {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.hz-admin-status.pendente,
+.hz-admin-status.enviado,
+.hz-admin-status.negociacao {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.hz-admin-status.inativo,
+.hz-admin-status.cancelado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.hz-admin-status.novo {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.hz-admin-status.qualificado,
+.hz-admin-status.proposta_enviada {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* ——— Botões de ação ——— */
+.hz-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--hz-radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background var(--hz-transition), border-color var(--hz-transition);
+}
+
+.hz-admin-btn-primary {
+  background: linear-gradient(120deg, #facc15, #eab308);
+  color: #111827;
+}
+
+.hz-admin-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.hz-admin-btn-secondary {
+  background: #fff;
+  border-color: var(--hz-gray-200);
+  color: var(--hz-gray-700);
+}
+
+.hz-admin-btn-secondary:hover {
+  background: var(--hz-gray-200);
+}
+
+.hz-admin-btn-ghost {
+  background: transparent;
+  color: var(--hz-blue-700);
+}
+
+.hz-admin-btn-ghost:hover {
+  background: var(--hz-blue-100);
+}
+
+.hz-admin-btn-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.hz-admin-btn-danger:hover {
+  background: #fecaca;
+}
+
+/* ——— Cabeçalho de seção com botão ——— */
+.hz-admin-secao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ——— Pipeline CRM ——— */
+.hz-admin-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .hz-admin-pipeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hz-admin-pipeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hz-admin-pipeline-coluna {
+  background: #fff;
+  border-radius: var(--hz-radius-md);
+  border: 1px solid var(--hz-gray-200);
+  padding: 1rem;
+}
+
+.hz-admin-pipeline-coluna-titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hz-gray-700);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hz-gray-200);
+}
+
+.hz-admin-pipeline-card {
+  background: var(--hz-bg);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.hz-admin-pipeline-card:hover {
+  border-color: var(--hz-blue-500);
+}
+
+.hz-admin-pipeline-card-nome {
+  font-weight: 600;
+  color: var(--hz-gray-900);
+}
+
+.hz-admin-pipeline-card-empresa {
+  font-size: 0.8rem;
+  color: var(--hz-gray-500);
+}
+
+/* ——— Formulários modais/simples ——— */
+.hz-admin-form-group {
+  margin-bottom: 1rem;
+}
+
+.hz-admin-form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--hz-gray-700);
+  margin-bottom: 0.35rem;
+}
+
+.hz-admin-form-group input,
+.hz-admin-form-group select,
+.hz-admin-form-group textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--hz-gray-200);
+  border-radius: var(--hz-radius-md);
+  font-size: 0.875rem;
+}
+
+.hz-admin-form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* ——— Lista de atividades ——— */
+.hz-admin-atividades {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hz-admin-atividades li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hz-gray-200);
+  font-size: 0.875rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hz-admin-atividades li:last-child {
+  border-bottom: none;
+}
+
+.hz-admin-atividades-tempo {
+  font-size: 0.75rem;
+  color: var(--hz-gray-500);
+  flex-shrink: 0;
+}
+
+/* ——— Responsivo ——— */
+@media (max-width: 900px) {
+  .hz-admin-sidebar {
+    width: 72px;
+    padding: 0.5rem 0;
+  }
+
+  .hz-admin-sidebar-logo span:not(.hz-admin-sidebar-logo-mark) {
+    display: none;
+  }
+
+  .hz-admin-sidebar-nav a span.texto {
+    display: none;
+  }
+
+  .hz-admin-sidebar-nav a {
+    justify-content: center;
+    padding: 0.75rem;
+  }
+
+  .hz-admin-conteudo {
+    padding: 1rem;
+  }
+}

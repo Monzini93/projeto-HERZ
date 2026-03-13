@@ -16,13 +16,18 @@ import {
   renderizarCarrinho,
   renderizarContato,
 } from "../pages/index.js";
+import { renderizarAdmin } from "../pages/admin/index.js";
 
 export function navegarPara(rota, parametros = {}) {
   const raizAplicacao = document.getElementById("appRoot");
   if (!raizAplicacao) return;
 
-  // Mantém o hash coerente com a navegação.
-  window.location.hash = rota === "home" ? "#home" : `#${rota}`;
+  // Mantém o hash coerente com a navegação (admin aceita sub-rota: admin/dashboard).
+  if (rota === "admin" && parametros.secao) {
+    window.location.hash = `#admin/${parametros.secao}`;
+  } else {
+    window.location.hash = rota === "home" ? "#home" : `#${rota}`;
+  }
 
   // Atualiza destaque de navegação principal.
   document.querySelectorAll("a[data-route]").forEach((link) => {
@@ -74,17 +79,20 @@ export function navegarPara(rota, parametros = {}) {
     case "contato":
       renderizarContato(raizAplicacao);
       break;
+    case "admin":
+      renderizarAdmin(raizAplicacao, parametros.secao || "dashboard", () => navegarPara("home"));
+      break;
     default:
       renderizarHome(raizAplicacao, navegarPara);
   }
 }
 
-export function inicializarRoteador() {
-  // Navega com base no hash atual na primeira carga.
-  const hash = window.location.hash.replace("#", "");
-
+function resolverRota(hash) {
   if (!hash || hash === "home") {
     navegarPara("home");
+  } else if (hash === "admin" || hash.startsWith("admin/")) {
+    const secao = hash === "admin" ? "dashboard" : hash.split("/")[1];
+    navegarPara("admin", { secao });
   } else if (hash.startsWith("produtos/")) {
     navegarPara("produtos", { id: hash.split("/")[1] });
   } else if (hash.startsWith("servicos/")) {
@@ -94,22 +102,15 @@ export function inicializarRoteador() {
   } else {
     navegarPara(hash);
   }
+}
 
-  // Escuta alterações manuais no hash (botões de voltar/avançar do navegador).
+export function inicializarRoteador() {
+  const hash = window.location.hash.replace("#", "");
+  resolverRota(hash);
+
   window.addEventListener("hashchange", () => {
     const novoHash = window.location.hash.replace("#", "");
-
-    if (!novoHash || novoHash === "home") {
-      navegarPara("home");
-    } else if (novoHash.startsWith("produtos/")) {
-      navegarPara("produtos", { id: novoHash.split("/")[1] });
-    } else if (novoHash.startsWith("servicos/")) {
-      navegarPara("servicos", { id: novoHash.split("/")[1] });
-    } else if (novoHash.startsWith("artigos/")) {
-      navegarPara("artigos", { id: novoHash.split("/")[1] });
-    } else {
-      navegarPara(novoHash);
-    }
+    resolverRota(novoHash);
   });
 }
 
