@@ -1,0 +1,30 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (nunca commitar chaves/segredos)
+.env
+.env.local
+.env.*.local
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Logs e cache
+*.log
+npm-debug.log*
+.cache/
+
+# Build / dist (se usar ferramenta de build no futuro)
+dist/
+build/
+*.min.js
+*.min.css
+
+# IDE / Editor (descomente se não quiser versionar)
+# .vscode/
+# .idea/
+
+# Cursor (opcional)
+# .cursor/

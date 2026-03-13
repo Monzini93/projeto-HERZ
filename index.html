@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HERZ Engenharia e Soluções Educacionais</title>
+    <!-- Camada de estilos principal do protótipo -->
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hz-header">
+        <div class="hz-header-left">
+          <div class="hz-logo">
+            <span class="hz-logo-mark">H</span>
+            <div class="hz-logo-text">
+              <span class="hz-logo-title">HERZ</span>
+              <span class="hz-logo-subtitle">Engenharia e Soluções Educacionais</span>
+            </div>
+          </div>
+          <nav class="hz-nav" aria-label="Navegação principal">
+            <a href="#home" data-route="home" class="hz-nav-link hz-nav-link-active">Home</a>
+            <a href="#institucional" data-route="institucional" class="hz-nav-link">Institucional</a>
+            <a href="#produtos" data-route="produtos" class="hz-nav-link">Produtos</a>
+            <a href="#servicos" data-route="servicos" class="hz-nav-link">Serviços</a>
+            <a href="#artigos" data-route="artigos" class="hz-nav-link">Artigos</a>
+            <a href="#guia-educacional" data-route="guia" class="hz-nav-link">Guia Educacional</a>
+            <a href="#eventos" data-route="eventos" class="hz-nav-link">Eventos / Expo</a>
+            <a href="#consultoria" data-route="consultoria" class="hz-nav-link">Consultoria</a>
+            <a href="#contato" data-route="contato" class="hz-nav-link">Contato</a>
+          </nav>
+        </div>
+        <div class="hz-header-right">
+          <form class="hz-search" id="globalSearchForm" role="search">
+            <button type="button" class="hz-search-trigger" aria-label="Abrir busca" aria-expanded="false" aria-haspopup="true">
+              <span class="hz-search-icon" aria-hidden="true">🔍</span>
+            </button>
+            <div class="hz-search-dropdown">
+              <input
+                type="search"
+                id="globalSearchInput"
+                placeholder="Buscar produtos, serviços, artigos..."
+                aria-label="Busca global"
+              />
+            </div>
+          </form>
+          <button class="hz-icon-button" id="userButton" aria-label="Área do usuário">
+            <span class="hz-user-avatar">U</span>
+          </button>
+          <button class="hz-icon-button" id="cartButton" aria-label="Carrinho">
+            <span class="hz-cart-icon">🛒</span>
+            <span class="hz-cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="appRoot" class="hz-main" aria-live="polite"></main>
+
+      <footer class="hz-footer">
+        <div class="hz-footer-grid">
+          <div>
+            <div class="hz-logo hz-logo-footer">
+              <span class="hz-logo-mark">H</span>
+              <div class="hz-logo-text">
+                <span class="hz-logo-title">HERZ</span>
+                <span class="hz-logo-subtitle">Engenharia e Soluções Educacionais</span>
+              </div>
+            </div>
+            <p class="hz-footer-text">
+              Plataforma corporativa para integrar engenharia, tecnologia educacional e gestão de ambientes de
+              aprendizagem.
+            </p>
+          </div>
+          <div>
+            <h3 class="hz-footer-heading">Navegação</h3>
+            <ul class="hz-footer-list">
+              <li><a href="#home" data-route="home">Home</a></li>
+              <li><a href="#institucional" data-route="institucional">Institucional</a></li>
+              <li><a href="#produtos" data-route="produtos">Produtos</a></li>
+              <li><a href="#servicos" data-route="servicos">Serviços</a></li>
+              <li><a href="#artigos" data-route="artigos">Artigos</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="hz-footer-heading">Contato</h3>
+            <p class="hz-footer-text">
+              Atendimento corporativo HERZ<br />
+              Seg a Sex, 9h às 18h<br />
+              contato@herz-educacao.com.br
+            </p>
+          </div>
+        </div>
+        <div class="hz-footer-bottom">
+          <span
+            >© <span id="currentYear"></span> HERZ Engenharia e Soluções Educacionais. Todos os direitos
+            reservados.</span
+          >
+        </div>
+      </footer>
+    </div>
+    <!-- Ponto de entrada da aplicação em módulos ES6 -->
+    <script type="module" src="./src/scripts/main.js"></script>
+  </body>
+  </html>
+
